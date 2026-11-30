@@ -43,7 +43,7 @@
     b.setAttribute("role", "dialog");
     b.setAttribute("aria-label", "Cookie choices");
     b.innerHTML =
-      '<p class="cookie-text">We use essential storage to run the shop. With your OK we also record anonymous visit stats and use Google Analytics to see which pages people enjoy. ' +
+      '<p class="cookie-text">We use essential storage to run the shop. With your OK we also use Google Analytics to see which pages people enjoy. ' +
       '<a href="/cookies.html">Cookie policy</a></p>' +
       '<div class="cookie-actions">' +
       '<button type="button" class="cookie-btn cookie-btn--ghost" id="cookie-decline">Decline</button>' +
