@@ -415,16 +415,20 @@ function displayProducts(products) {
     const index = storeProducts.indexOf(product); // matches openProductDetail(index)
     const isFav = favorites.includes(product.id);
 
-    const card = document.createElement("div");
-    card.innerHTML = buildMiniProductCard(product, index, isFav);
-    const cardEl = card.firstElementChild;
+    try {
+      const card = document.createElement("div");
+      card.innerHTML = buildMiniProductCard(product, index, isFav);
+      const cardEl = card.firstElementChild;
 
-    // Find the correct section for this product type
-    const sectionId = TYPE_SECTION_MAP[String(product.type || "").toLowerCase()];
-    const section = sectionId ? document.getElementById(sectionId) : null;
-    const grid = section ? section.querySelector(".products") : null;
-    if (grid && cardEl) {
-      grid.appendChild(cardEl);
+      // Find the correct section for this product type
+      const sectionId = TYPE_SECTION_MAP[String(product.type || "").toLowerCase()];
+      const section = sectionId ? document.getElementById(sectionId) : null;
+      const grid = section ? section.querySelector(".products") : null;
+      if (grid && cardEl) {
+        grid.appendChild(cardEl);
+      }
+    } catch (err) {
+      console.error("Could not draw product:", product && product.id, err);
     }
     // If no matching section, skip — API products with unknown types don't show
   });
@@ -1699,17 +1703,22 @@ window.saveFooterDetails = function() {
 // ==========================
 // 🚀 INIT
 // ==========================
+function safeRun(label, fn) {
+  try { return fn(); }
+  catch (err) { console.error("Lunara startup step failed:", label, err); }
+}
+
 async function init() {
-  initTheme();
-  initSmartHeader();
-  trackPageView();
-  await detectCountry();
-  initRegionSelector();
-  autoFillUserProfile();
-  initFooterDetailsForm();
-  checkWelcomeGate();
-  initEmailCapture();
-  initOrderCounter();
+  safeRun("theme", initTheme);
+  safeRun("header", initSmartHeader);
+  safeRun("tracking", trackPageView);
+  try { await detectCountry(); } catch (err) { console.error("Country detect failed:", err); }
+  safeRun("region", initRegionSelector);
+  safeRun("autofill", autoFillUserProfile);
+  safeRun("footer form", initFooterDetailsForm);
+  safeRun("welcome gate + products", checkWelcomeGate);
+  safeRun("email capture", initEmailCapture);
+  safeRun("order counter", initOrderCounter);
 }
 
 // ==========================
@@ -1775,9 +1784,9 @@ function checkWelcomeGate() {
     // Returning visitor — load store straight away
     loadProducts().then(() => { updateCart(); autoApplyPromoFromURL(); });
   } else {
-    // First visit — show the details modal as a gentle prompt (can be closed)
-    openDetailsModal();
+    // First visit — load products first, then show the details prompt
     loadProducts().then(() => { updateCart(); autoApplyPromoFromURL(); });
+    safeRun("details modal", openDetailsModal);
   }
 }
 
