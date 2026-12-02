@@ -1328,3 +1328,12 @@ button.lookbook-slide--img {
 /* Brand palette (Midnight Black / Cosmic Indigo / Nebula Purple / Starlight Cyan) */
 .grad-1 { color: #55e5ff; } .grad-2 { color: #7ec8ff; } .grad-3 { color: #5f9bff; }
 .grad-4 { color: #7e9bff; } .grad-5 { color: #9d6bff; } .grad-6 { color: #873bdf; }
+
+/* DARK THEME ONLY: baby-blue tagline and "Leave a review" (light theme unchanged) */
+:root:not([data-theme="light"]) .hero-sub .grad-1,
+:root:not([data-theme="light"]) .hero-sub .grad-2,
+:root:not([data-theme="light"]) .hero-sub .grad-3,
+:root:not([data-theme="light"]) .hero-sub .grad-4,
+:root:not([data-theme="light"]) .hero-sub .grad-5,
+:root:not([data-theme="light"]) .hero-sub .grad-6 { color: #89cff0; }
+:root:not([data-theme="light"]) .review-form-wrap summary { color: #89cff0; }
