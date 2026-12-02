@@ -1284,3 +1284,19 @@ button.lookbook-slide--img {
   .mini-meta-row .product-price { font-size: 17px; }
   .mini-rating { font-size: 13px; }
 }
+
+/* Entry: tap-anywhere hint (replaces the button) */
+.intro-tap-hint {
+  margin: 0; padding: 10px 22px; border-radius: 999px;
+  border: 1px solid rgba(185,140,255,0.5); background: rgba(17,17,25,0.7);
+  color: #f7f7fb; font-size: 14px; font-weight: 600; letter-spacing: 0.5px;
+  animation: introPulse 1.6s ease-in-out infinite;
+}
+@keyframes introPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* Product details: visible flip control for laptops and desktops */
+.gallery-flip {
+  display: block; margin: 10px auto 0; padding: 9px 18px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: inherit; font-size: 13px;
+}
+.gallery-flip:hover { border-color: var(--accent); }

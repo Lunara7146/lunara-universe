@@ -1,5 +1,5 @@
 // Entry intro: sliding doors → welcome card with policy cards.
-// Timing: doors open by themselves after 3 seconds, or sooner if the visitor taps.
+// Timing: doors open by themselves after 2 seconds, or sooner if the visitor taps anywhere.
 // The welcome card appears once the doors have opened.
 // Buttons reuse consent.js (cookie-accept / cookie-decline) so storage and analytics stay in sync.
 (function () {
@@ -7,7 +7,7 @@
   var intro = document.getElementById("intro");
   if (!intro) return;
 
-  var AUTO_OPEN_MS = 3000;   // doors open by themselves after 3 s
+  var AUTO_OPEN_MS = 2000;   // doors open by themselves after 2 s
   var CARD_DELAY_MS = 1100;  // card fades in just after the doors have parted
   var doorsOpened = false;
   var timers = [];
@@ -35,7 +35,11 @@
     closeIntro();
   }
 
-  document.getElementById("intro-tap").addEventListener("click", openDoors);
+  // Tapping anywhere on the closed doors opens them (not the welcome card itself)
+  intro.addEventListener("click", function (e) {
+    if (e.target.closest(".intro-card")) return;
+    openDoors();
+  });
   document.getElementById("intro-agree").addEventListener("click", function () {
     choose("accepted", "cookie-accept");
   });

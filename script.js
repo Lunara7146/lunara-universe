@@ -373,7 +373,11 @@ function getProductDescription(product) {
 function buildMiniProductCard(product, index, isFav) {
   const isSweatpants = String(product.type || "").toLowerCase() === "sweatpants";
   const defaultColor = isSweatpants ? "white" : "black";
-  const imageSrc = getImagePath(product, defaultColor);
+  const frontSrc = getImagePath(product, defaultColor);
+  const ptype = String(product.type || "").toLowerCase();
+  const backFirst = (ptype === "hoodie" || ptype === "sweatshirt") && !NO_BACK_IDS.includes(product.id);
+  const backSrc = `images/${IMAGE_FOLDER_MAP[product.id]}/back-${defaultColor}.png`;
+  const imageSrc = backFirst ? backSrc : frontSrc;
   const defaultSize = product.pricing?.["M"] !== undefined ? "M" : Object.keys(product.pricing || {})[0] || "M";
   const activeDisplayPrice = getCalculatedRegionalPrice(product, defaultSize, defaultColor);
   const sum = reviewSummary(product.id);
@@ -386,7 +390,7 @@ function buildMiniProductCard(product, index, isFav) {
           class="product-image"
           alt="${product.name}"
           loading="lazy"
-          onerror="this.onerror=null;this.src='images/lunara-website-logo.png';"
+          onerror="this.onerror=null;this.src='${frontSrc}';"
         >
         <button class="fav-btn ${isFav ? "active" : ""}" onclick="event.stopPropagation();toggleFavorite('${product.id}', this)">🦋</button>
         <div class="product-info-mini">
@@ -776,6 +780,7 @@ window.openProductDetail = function(index) {
         >
         ${hasBack ? `<div class="swipe-hint">${showBackFirst ? "swipe →" : "swipe ←"}</div>` : ""}
       </div>
+      ${hasBack ? `<button type="button" class="gallery-flip" onclick="flipGallery(this)">⟲ Show ${showBackFirst ? "front" : "back"}</button>` : ""}
     </div>
 
     <div class="pdp-info">
@@ -826,6 +831,13 @@ window.openProductDetail = function(index) {
 window.closeProductDetail = function(event) {
   if (event && event.target !== document.getElementById("product-detail-overlay")) return;
   document.getElementById("product-detail-overlay")?.classList.remove("active");
+};
+
+window.flipGallery = function (btn) {
+  const wrap = btn.parentElement.querySelector(".swipeable");
+  if (!wrap) return;
+  swapImage(wrap);
+  btn.textContent = wrap.dataset.showing === "back" ? "⟲ Show front" : "⟲ Show back";
 };
 
 window.switchPdpTab = function(btn, tab) {
