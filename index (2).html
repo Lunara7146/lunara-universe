@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Lunara's Universe</title>
+  <!-- SEO -->
+  <meta name="description" content="Lunara's Universe — premium cosmic streetwear crafted for those who move differently. Exclusive designs, DTF & DTG printing, delivered worldwide.">
+  <meta name="keywords" content="cosmic streetwear, South Africa streetwear, Lunara, hoodies, sweatpants, graphic tees, premium clothing">
+  <meta name="author" content="Lunara's Universe">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn previews) -->
+  <meta property="og:title" content="Lunara's Universe — Streetwear for Those Who Move Differently">
+  <meta property="og:description" content="Premium cosmic streetwear. Exclusive designs. DTF & DTG printing. Shop the Nova Collection.">
+  <meta property="og:image" content="https://lunara-universe.co.za/images/lunara-website-logo.png">
+  <meta property="og:url" content="https://lunara-universe.co.za">
+  <meta property="og:type" content="website">
+  <!-- Twitter/X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lunara's Universe">
+  <meta name="twitter:description" content="Premium cosmic streetwear for those who stand apart.">
+  <meta name="twitter:image" content="https://lunara-universe.co.za/images/lunara-website-logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/lunara-website-logo.png">
+  <link rel="apple-touch-icon" href="images/lunara-website-logo.png">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ENTRY INTRO — sliding doors. Doors open by themselves after 3 seconds,
+       or sooner if the visitor taps. Then the welcome card + policy cards appear. -->
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Welcome to Lunara's Universe">
+    <div class="intro-veil"></div>
+    <div class="intro-door intro-door--left"></div>
+    <div class="intro-door intro-door--right"></div>
+
+    <div class="intro-seal" id="intro-seal">
+      <img src="images/lunara-website-logo.png" alt="" class="intro-seal-logo">
+      <p class="intro-tap-hint">Tap anywhere to enter</p>
+    </div>
+
+    <div class="intro-card" id="intro-card">
+      <p class="intro-eyebrow">✦ Welcome ✦</p>
+      <h1 class="intro-title">Welcome to Lunara's Universe</h1>
+      <p class="intro-sub">Before you enter, please read and agree to the policies below. You can still browse without agreeing, but you'll need to agree before you can buy.</p>
+      <div class="intro-policies">
+        <a href="privacy.html" target="_blank" rel="noopener" class="intro-policy"><strong>Privacy policy</strong><span>How we look after your information</span></a>
+        <a href="cookies.html" target="_blank" rel="noopener" class="intro-policy"><strong>Cookie policy</strong><span>What we store and why</span></a>
+        <a href="terms.html" target="_blank" rel="noopener" class="intro-policy"><strong>Terms &amp; Conditions</strong><span>What you agree to when you order</span></a>
+        <a href="refund.html" target="_blank" rel="noopener" class="intro-policy"><strong>Refund policy</strong><span>Made to order, returns and sizing</span></a>
+      </div>
+      <div class="intro-actions">
+        <button type="button" id="intro-agree" class="intro-btn intro-btn--solid">✓ I agree — enter the store</button>
+        <button type="button" id="intro-browse" class="intro-btn intro-btn--ghost">Browse without agreeing</button>
+      </div>
+    </div>
+  </div>
+
+<header class="site-header" id="site-header">
+    <div class="header-inner">
+
+      <div class="logo-left-group">
+        <button class="hamburger-btn" onclick="openMenu()" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="region-selector-left" style="position:relative;">
+          <button id="regionFlagBtn" class="region-flag-btn" onclick="toggleRegionDropdown(event)" aria-label="Select region">
+            <span id="regionFlagDisplay">🇿🇦</span>
+            <span id="regionCurrencyDisplay">ZAR</span>
+            <span style="font-size:10px;opacity:0.6;">▾</span>
+          </button>
+          <div id="regionDropdown" class="region-dropdown hidden">
+            <button onclick="setRegion('ZA')">🇿🇦 South Africa (ZAR)</button>
+            <button onclick="setRegion('INTL')">🌍 International (USD)</button>
+          </div>
+        </div>
+      </div>
+
+      <a href="#" class="brand-center" aria-label="Lunara's Universe home">
+        <img src="images/lunara-website-logo.png" class="brand-bg-logo" alt="">
+        <span>Lunara's Universe</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav">
+          <a href="#favorites" aria-label="Favorites">❤️</a>
+        </nav>
+        <button class="cart-btn" onclick="openCart()" aria-label="Open cart">
+          🛒 <span id="cart-count">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- SIDE MENU — hamburger: categories, theme toggle, brand ambassador -->
+  <div id="menu-overlay" class="cart-overlay" onclick="closeMenu()"></div>
+  <div id="menu-panel" class="menu-panel">
+    <div class="cart-header">
+      <h3>Menu</h3>
+      <button class="cart-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
+    </div>
+    <div class="menu-section">
+      <p class="menu-section-label">Shop</p>
+      <a href="#tshirts" onclick="closeMenu()">T-Shirts</a>
+      <a href="#sweatshirts" onclick="closeMenu()">Sweatshirts</a>
+      <a href="#hoodies" onclick="closeMenu()">Hoodies</a>
+      <a href="#sweatpants" onclick="closeMenu()">Sweatpants</a>
+      <a href="#favorites" onclick="closeMenu()">❤️ Favourites</a>
+    </div>
+    <div class="menu-section">
+      <p class="menu-section-label">Collections</p>
+      <button class="menu-filter-btn" onclick="filterCollection('all')">All collections</button>
+      <button class="menu-filter-btn" onclick="filterCollection('Nova')">Nova</button>
+      <button class="menu-filter-btn" onclick="filterCollection('Lunara Universe')">Lunara's Universe</button>
+      <button class="menu-filter-btn" onclick="filterCollection('Festival')">Festival</button>
+    </div>
+    <div class="menu-section">
+      <p class="menu-section-label">Appearance</p>
+      <div class="theme-toggle-row">
+        <button id="theme-dark-btn" class="theme-toggle-btn" onclick="setTheme('dark')">🌙 Dark</button>
+        <button id="theme-light-btn" class="theme-toggle-btn" onclick="setTheme('light')">☀ Light</button>
+      </div>
+    </div>
+    <div class="menu-section">
+      <button class="checkout-btn" onclick="openAmbassadorModal()">✦ Become a Brand Ambassador</button>
+    </div>
+  </div>
+
+
+  <div id="cart-panel" class="cart-panel">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cart-total">R0.00</span>
+      </div>
+      <div class="promo-row">
+        <input id="promo-input" type="text" placeholder="Promo code" class="promo-input"/>
+        <button onclick="applyPromo()" class="promo-btn">Apply</button>
+      </div>
+      <p id="promo-msg" class="promo-msg"></p>
+      <div class="checkout-form">
+        <h4>Shipping Details</h4>
+        <div class="form-row">
+          <input id="customer-first-name" type="text" placeholder="First name" class="form-input"/>
+          <input id="customer-last-name" type="text" placeholder="Last name" class="form-input"/>
+        </div>
+        <input id="customer-email" type="email" placeholder="Email address" class="form-input full"/>
+        <input id="customer-phone" type="tel" placeholder="Phone number" class="form-input full"/>
+        <input id="customer-address1" type="text" placeholder="Street address" class="form-input full"/>
+        <div class="form-row">
+          <input id="customer-city" type="text" placeholder="City" class="form-input"/>
+          <input id="customer-region" type="text" placeholder="Province" class="form-input"/>
+        </div>
+        <div class="form-row">
+          <input id="customer-zip" type="text" placeholder="Postal code" class="form-input"/>
+          <input id="customer-country" type="text" placeholder="Country" class="form-input"/>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Checkout →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
+
+  <section class="hero-premium hero-premium--top">
+    <div class="hero-content">
+      <p class="hero-eyebrow">NEW DROP</p>
+      <h1>Streetwear for those who move differently</h1>
+      <p class="hero-sub"><span class="grad-1">Designed for expression.</span> <span class="grad-2">Built for presence.</span> <span class="grad-3">Premium cosmic</span> <span class="grad-4">streetwear crafted</span> <span class="grad-5">for those who</span> <span class="grad-6">stand apart.</span></p>
+    </div>
+  </section>
+
+  <!-- PAUSED: header photo slider + category viewer. Hidden until your private lookbook photos are ready.
+       To switch back on: remove the word "hidden" from the next line. -->
+  <div id="lookbook-paused" hidden>
+  <!-- LOOKBOOK STRIP — scrollable poster carousel, sits under the headline.
+       Each slide shows your own designed catalog images (drop them into
+       images/lookbook/ using the filenames below — anything you name them
+       just needs to match the src="" paths). Until they're uploaded, a
+       placeholder gradient shows instead so nothing looks broken. -->
+  <!-- NEW COLLECTION RAIL — hanging-rail hero (reference style) -->
+  <section class="rail-hero" aria-label="New collection">
+    <p class="rail-eyebrow">New collection | Premium streetwear</p>
+    <div class="rail">
+      <a href="#tshirts" class="rail-tag">T-Shirts</a>
+      <a href="#sweatshirts" class="rail-tag">Sweatshirts</a>
+      <a href="#hoodies" class="rail-tag rail-tag--new">Hoodies</a>
+      <a href="#sweatpants" class="rail-tag">Sweatpants</a>
+    </div>
+    <p class="rail-sub">Crafted for everyday streetwear. Made to order, printed to last.</p>
+    <a href="#tshirts" class="rail-cta">Shop the collection</a>
+  </section>
+
+  <!-- LOOKBOOK — auto-advances every 5 s and loops. Tap a slide to browse that category. -->
+  <section class="lookbook-strip" aria-label="Shop by category">
+    <div class="lookbook-track" id="lookbook-track">
+      <button type="button" class="lookbook-slide lookbook-slide--img" data-type="hoodie" aria-label="Open Hoodies">
+        <img src="images/lookbook/hoodies.jpg" alt="Hoodies" loading="lazy" onerror="this.closest('.lookbook-slide--img').classList.add('lookbook-img-missing')">
+        <span class="lookbook-img-label">Hoodies</span>
+      </button>
+      <button type="button" class="lookbook-slide lookbook-slide--img" data-type="sweatshirt" aria-label="Open Sweatshirts">
+        <img src="images/lookbook/sweatshirts.jpg" alt="Sweatshirts" loading="lazy" onerror="this.closest('.lookbook-slide--img').classList.add('lookbook-img-missing')">
+        <span class="lookbook-img-label">Sweatshirts</span>
+      </button>
+      <button type="button" class="lookbook-slide lookbook-slide--img" data-type="tshirt" aria-label="Open T-Shirts">
+        <img src="images/lookbook/tshirts.jpg" alt="T-Shirts" loading="lazy" onerror="this.closest('.lookbook-slide--img').classList.add('lookbook-img-missing')">
+        <span class="lookbook-img-label">T-Shirts</span>
+      </button>
+      <button type="button" class="lookbook-slide lookbook-slide--img" data-type="sweatpants" aria-label="Open Sweatpants">
+        <img src="images/lookbook/sweatpants.jpg" alt="Sweatpants" loading="lazy" onerror="this.closest('.lookbook-slide--img').classList.add('lookbook-img-missing')">
+        <span class="lookbook-img-label">Sweatpants</span>
+      </button>
+    </div>
+    <div class="lookbook-dots" id="lookbook-dots"></div>
+  </section>
+
+  <!-- CATEGORY VIEWER — opened by tapping a lookbook slide -->
+  <div id="lookbook-viewer" class="lb-viewer" role="dialog" aria-modal="true" aria-label="Browse collection">
+    <div class="lb-viewer-bar">
+      <h3 id="lb-viewer-title">Collection</h3>
+      <button type="button" class="cart-close" onclick="closeLookbookViewer()" aria-label="Close">✕</button>
+    </div>
+    <div class="lb-viewer-grid" id="lb-viewer-grid"></div>
+  </div>
+  </div>
+
+  <section class="hero-actions">
+    <div class="hero-content">
+      <div class="hero-buttons">
+        <button onclick="openCustomsModal()" class="btn-primary">Customs</button>
+        <div class="why-lunara-dropdown" style="position:relative;display:inline-block;">
+          <button class="btn-why-lunara" onclick="toggleWhyLunara(event)">Why Lunara</button>
+          <div id="why-lunara-backdrop" class="why-lunara-backdrop hidden"></div>
+          <div id="why-lunara-popup" class="why-lunara-popup hidden">
+            <p class="why-eyebrow" style="margin-bottom:8px;">✦ Why Lunara's Universe</p>
+            <h2 style="font-size:1.3rem;margin-bottom:10px;font-family:'Playfair Display',serif;">Born to Shine, Dressed to Wander</h2>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Lunara's Universe is a cosmic streetwear brand built for people who express themselves through what they wear.</p>
+            <div class="why-statement" style="margin-bottom:20px;">
+              <blockquote style="font-size:14px;">"We didn't create Lunara's Universe to follow trends.<br>We created it to give people clothing that feels like them."</blockquote>
+            </div>
+            <div class="why-grid" style="grid-template-columns:1fr 1fr;gap:12px;">
+
+              <!-- SA customers -->
+              <div class="why-card why-card--featured why-sa-only">
+                <span class="why-icon" style="font-size:22px;">🇿🇦</span>
+                <h3 style="font-size:14px;">Proudly Made in South Africa</h3>
+                <p style="font-size:13px;">Our hoodies, sweatshirts and T-shirts are printed right here in South Africa by a trusted local print provider.</p>
+              </div>
+
+              <!-- International customers -->
+              <div class="why-card why-card--featured why-intl-only" style="display:none;">
+                <span class="why-icon" style="font-size:22px;">🌍</span>
+                <h3 style="font-size:14px;">Produced in Europe, Shipped to You</h3>
+                <p style="font-size:13px;">All your items are produced at certified print facilities in Europe and shipped directly to your door — wherever you are in the world.</p>
+              </div>
+
+              <div class="why-card">
+                <span class="why-icon" style="font-size:22px;">🌌</span>
+                <h3 style="font-size:14px;">Exclusive Cosmic Designs</h3>
+                <p style="font-size:13px;">Every design is original and exclusive. Wearable art you won't find anywhere else.</p>
+              </div>
+              <div class="why-card">
+                <span class="why-icon" style="font-size:22px;">✦</span>
+                <h3 style="font-size:14px;">Premium Quality, Every Time</h3>
+                <p style="font-size:13px;">Premium quality fabric with high-quality printing. <strong>DTF</strong> (Direct to Film) transfers are heat-bonded onto the fabric — colours stay vivid and crack-free wash after wash. <strong>DTG</strong> (Direct to Garment) is printed directly into the fabric fibres, giving a softer feel with a beautiful vintage look that develops over time.</p>
+              </div>
+              <div class="why-card">
+                <span class="why-icon" style="font-size:22px;">📦</span>
+                <h3 style="font-size:14px;">Made to Order — Made for You</h3>
+                <p style="font-size:13px;">Every piece is printed when you order it. No mass production — your garment is made specifically for you.</p>
+              </div>
+              <div class="why-card">
+                <span class="why-icon" style="font-size:22px;">🚀</span>
+                <h3 style="font-size:14px;">Delivered Worldwide</h3>
+                <p style="font-size:13px;">Fast local fulfilment for SA customers and tracked global shipping for international orders — all through PayFast.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hero-proof"><span class="grad-1">✨ New arrivals</span> <span class="grad-2">added regularly—</span> <span class="grad-4">discover</span> <span class="grad-5">your next</span> <span class="grad-6">favourite piece</span></p>
+    </div>
+  </section>
+
+  <section class="trust-bar">
+    <div class="trust-bar-inner">
+      <span>✨ Exclusive cosmic designs</span>
+      <span>📦 Shipping included</span>
+      <span class="trust-pay">🔒 Secure checkout with <img src="images/payfast-logo.png" alt="PayFast" class="trust-pay-logo"></span>
+      <span>💫 Premium quality</span>
+    </div>
+  </section>
+
+  <section class="featured-banner" id="shop">
+    <h2>Nova Collection</h2>
+    <p class="bundle-hint">🎁 Buy 3+ items and get <strong>8% off</strong> | Buy 5+ and get <strong>10% off</strong></p>
+    <p id="intl-fulfillment-msg" style="display:none; margin-top:10px; font-size:0.85rem; color:var(--muted);">
+      🌍 International orders are produced at certified print facilities in <strong>Europe</strong> and shipped directly to you.
+    </p>
+  </section>
+
+  <section id="tshirts" class="product-section">
+    <h2 class="product-heading">T-Shirts</h2>
+    <div class="products"></div>
+  </section>
+
+  <section id="sweatshirts" class="product-section">
+    <h2 class="product-heading">Sweatshirts</h2>
+    <div class="products"></div>
+  </section>
+
+  <section id="hoodies" class="product-section">
+    <h2 class="product-heading">Hoodies</h2>
+    <div class="products"></div>
+  </section>
+
+  <section id="sweatpants" class="product-section">
+    <h2 class="product-heading">Sweatpants</h2>
+    <div class="products"></div>
+  </section>
+
+  <section id="favorites" class="product-section">
+    <h2 class="product-heading">❤️ Your Favourites</h2>
+    <div class="products favorites-grid"></div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS — only published after you approve them in the dashboard -->
+  <section id="reviews" class="reviews-section">
+    <h2 class="product-heading">Customer reviews</h2>
+    <div id="reviews-list" class="reviews-list"><p class="empty-state">Loading reviews…</p></div>
+    <details class="review-form-wrap">
+      <summary>Leave a review</summary>
+      <form id="review-form" onsubmit="submitReview(event)">
+        <input id="rv-name" type="text" placeholder="Your name" maxlength="40" required>
+        <select id="rv-product" required></select>
+        <select id="rv-rating" required>
+          <option value="5">★★★★★ — 5</option>
+          <option value="4">★★★★☆ — 4</option>
+          <option value="3">★★★☆☆ — 3</option>
+          <option value="2">★★☆☆☆ — 2</option>
+          <option value="1">★☆☆☆☆ — 1</option>
+        </select>
+        <textarea id="rv-comment" rows="4" maxlength="600" placeholder="What did you think of the piece?" required></textarea>
+        <button type="submit" class="rv-submit">Submit review</button>
+        <p id="rv-msg" class="rv-msg" role="status"></p>
+      </form>
+    </details>
+    <p class="rv-note">Reviews are checked before they are published. Please keep them honest and about the product.</p>
+  </section>
+
+  <div class="footer-divider"></div>
+
+  <footer class="site-footer">
+
+    <div class="footer-contacts">
+      <a href="mailto:lunarasuniverse@gmail.com" title="Email">✉️</a>
+      <a href="#"><img src="images/payfast-logo.png" alt="PayFast" class="footer-icon"></a>
+      <a href="https://www.instagram.com/lunara_universe" target="_blank">
+        <img src="images/instagram-logo.png" alt="Instagram" class="footer-icon">
+      </a>
+      <a href="https://www.tiktok.com/@lunara_universe" target="_blank">
+        <img src="images/tiktok-logo.png" alt="TikTok" class="footer-icon">
+      </a>
+    </div>
+
+    <p class="footer-note">Payments processed securely via PayFast.</p>
+
+    <div class="footer-trust">
+
+      <div class="footer-dropdown">
+        <button class="footer-dropbtn" onclick="toggleFooterDropdown(this)">Details</button>
+        <div class="footer-dropdown-content">
+          <h3>✦ Your Details</h3>
+          <p style="margin-bottom:12px;">Update your shipping and contact information below.</p>
+          <div id="footer-details-form">
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input id="footer-first-name" type="text" placeholder="First name" class="form-input" style="flex:1;margin:0;"/>
+              <input id="footer-last-name" type="text" placeholder="Last name" class="form-input" style="flex:1;margin:0;"/>
+            </div>
+            <input id="footer-email" type="email" placeholder="Email address" class="form-input full" style="margin-bottom:8px;"/>
+            <input id="footer-phone" type="tel" placeholder="Phone number" class="form-input full" style="margin-bottom:8px;"/>
+            <input id="footer-address" type="text" placeholder="Street address" class="form-input full" style="margin-bottom:8px;"/>
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <input id="footer-city" type="text" placeholder="City" class="form-input" style="flex:1;margin:0;"/>
+              <input id="footer-region" type="text" placeholder="Province" class="form-input" style="flex:1;margin:0;"/>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <input id="footer-zip" type="text" placeholder="Postal code" class="form-input" style="flex:1;margin:0;"/>
+              <input id="footer-country" type="text" placeholder="Country" class="form-input" style="flex:1;margin:0;"/>
+            </div>
+            <p id="footer-details-error" class="form-error hidden">Please fill in your name and email.</p>
+            <button onclick="saveFooterDetails()" class="checkout-btn" style="margin-top:0;">Save Details</button>
+            <p id="footer-details-success" class="form-error hidden" style="color:var(--success);margin-top:8px;">✓ Details saved!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-dropdown">
+        <button class="footer-dropbtn" onclick="toggleFooterDropdown(this)">Terms &amp; Conditions</button>
+        <div class="footer-dropdown-content terms-box">
+          <h3>📑 Terms &amp; Conditions</h3>
+          <h4>1. Faulty, Damaged or Incorrect Items</h4>
+<p>If your item is faulty, damaged, misprinted, incorrect or doesn't arrive, we will replace it, repair it or refund you. Full details are in our <a href="refund.html">Refund &amp; returns policy</a>.</p>
+<h4>2. Made to Order and Changes of Mind</h4>
+<p>Every piece is printed after you order, so we can't accept returns for change of mind, colour preference or size, and we can't resell returned items. Nothing in these terms limits your rights under the Consumer Protection Act, including any cooling-off right that applies to your purchase.</p>
+<p>To report a problem, email lunarasuniverse@gmail.com within 7 days of delivery with your order number and clear photos.</p>
+<h4>3. Shipping Times</h4>
+          <p>Production takes <strong>5–7 working days</strong>. 🇿🇦 South African orders are delivered within <strong>3–5 working days</strong> after production. 🌍 International orders typically take <strong>14–21 working days</strong> after production, depending on destination and courier.</p>
+          <h4>4. Customs &amp; Duties</h4>
+          <p>All international orders are subject to customs duties and import taxes. Customers are responsible for paying these upon delivery.</p>
+          <h4>5. Liability</h4>
+          <p>Lunara's Universe is not responsible for damages caused by misuse or improper care. Verified manufacturing defects will be replaced or credited.</p>
+          <h4>6. Agreement</h4>
+          <p>By placing an order with Lunara's Universe, you agree to these Terms &amp; Conditions.</p>
+        </div>
+      </div>
+
+      <div class="footer-dropdown">
+        <button class="footer-dropbtn" onclick="toggleFooterDropdown(this)">Shipping Times</button>
+        <div class="footer-dropdown-content">
+          <h3>🚚 Shipping Times</h3>
+          <p>Production takes <strong>5–7 working days</strong>.<br><br>🇿🇦 <strong>South Africa:</strong> Delivery takes <strong>3–5 working days</strong> after production, depending on your location.<br><br>🌍 <strong>International:</strong> Delivery typically takes <strong>14–21 working days</strong> after production. Shipping times vary depending on destination and courier.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-legal footer-legal--glow">
+      <nav class="footer-policy-links" aria-label="Policies">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="refund.html">Refund policy</a>
+        <a href="cookies.html">Cookie policy</a>
+        <button type="button" onclick="lunaraCookieSettings()">Cookie settings</button>
+      </nav>
+      <p class="footer-small">
+        &copy; 2026 Lunara's Universe. All rights reserved.<br>
+        Lunara's Universe is a registered business. All designs, branding, and content are the exclusive intellectual property of Lunara's Universe. Any unauthorised reproduction, copying, or use of designs without written permission will result in legal action.
+      </p>
+    </div>
+
+  </footer>
+
+  <!-- Customs Notice Popup -->
+  <div id="customs-modal-overlay" class="modal-overlay" onclick="closeCustomsModal(event)">
+    <div class="modal-box customs-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeCustomsModal()" aria-label="Close">✕</button>
+      <div style="font-size:2rem;margin-bottom:8px;">🌍</div>
+      <h2 class="modal-title">Customs & International Orders</h2>
+      <p class="modal-sub" style="margin-bottom:14px;">Before you shop, please note:</p>
+      <ul style="text-align:left;font-size:13px;color:var(--muted);line-height:1.8;padding-left:18px;margin-bottom:16px;">
+        <li>International orders may be subject to <strong style="color:var(--text);">customs duties and import taxes</strong> upon delivery.</li>
+        <li>These fees are set by your country's customs authority and are <strong style="color:var(--text);">not charged by Lunara's Universe</strong>.</li>
+        <li>Lunara's Universe is <strong style="color:var(--text);">not liable</strong> for delays caused by customs clearance.</li>
+        <li>By placing an order, you accept responsibility for any customs fees that may apply.</li>
+      </ul>
+      <button class="checkout-btn" onclick="closeCustomsModal()" style="max-width:200px;margin:0 auto;display:block;">I Understand →</button>
+    </div>
+  </div>
+
+  <div id="details-modal-overlay" class="modal-overlay" onclick="closeDetailsModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeDetailsModal()" aria-label="Close">✕</button>
+      <h2 class="modal-title">✦ Your Details</h2>
+      <p class="modal-sub">We save these so your orders go through smoothly every time.</p>
+      <div class="modal-form">
+        <div class="form-row">
+          <input id="modal-first-name" type="text" placeholder="First name" class="form-input"/>
+          <input id="modal-last-name" type="text" placeholder="Last name" class="form-input"/>
+        </div>
+        <input id="modal-email" type="email" placeholder="Email address" class="form-input full"/>
+        <input id="modal-phone" type="tel" placeholder="Phone number" class="form-input full"/>
+        <input id="modal-address" type="text" placeholder="Street address" class="form-input full"/>
+        <div class="form-row">
+          <input id="modal-city" type="text" placeholder="City" class="form-input"/>
+          <input id="modal-region" type="text" placeholder="Province" class="form-input"/>
+        </div>
+        <div class="form-row">
+          <input id="modal-zip" type="text" placeholder="Postal code" class="form-input"/>
+          <input id="modal-country" type="text" placeholder="Country" class="form-input"/>
+        </div>
+        <p id="modal-error" class="form-error hidden">Please fill in your name and email address.</p>
+        <button class="checkout-btn" onclick="saveDetailsModal()">Save Details</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIZE GUIDE MODAL -->
+  <div id="size-guide-modal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div id="size-guide-content"></div>
+    </div>
+  </div>
+
+  <!-- EMAIL CAPTURE MODAL -->
+  <div id="email-capture-modal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="modal-box" onclick="event.stopPropagation()" style="text-align:center;max-width:400px;">
+      <p style="font-size:1.6rem;margin-bottom:6px;">🦋</p>
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:8px;">Join the Universe</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Be the first to know about new drops, exclusive deals and launch events.</p>
+      <input id="email-capture-input" type="email" placeholder="your@email.com" class="form-input" style="margin-bottom:10px;width:100%;">
+      <button id="email-capture-btn" onclick="submitEmailCapture()" class="btn-primary" style="width:100%;padding:12px;">Join ✦</button>
+      <p id="email-capture-msg" style="margin-top:10px;font-size:13px;min-height:18px;"></p>
+      <p onclick="document.getElementById('email-capture-modal').classList.remove('active');localStorage.setItem('lunaraEmailCaptured','1')"
+         style="font-size:12px;color:var(--muted);margin-top:12px;cursor:pointer;">No thanks</p>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL — opens when a product card is tapped -->
+  <div id="product-detail-overlay" class="modal-overlay pdp-overlay" onclick="closeProductDetail(event)">
+    <div class="modal-box pdp-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeProductDetail()" aria-label="Close">✕</button>
+      <div id="pdp-content"><!-- built by openProductDetail(index) in script.js --></div>
+    </div>
+  </div>
+
+  <!-- BRAND AMBASSADOR MODAL -->
+  <div id="ambassador-modal-overlay" class="modal-overlay" onclick="closeAmbassadorModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeAmbassadorModal()" aria-label="Close">✕</button>
+      <div style="font-size:2rem;margin-bottom:8px;">✦</div>
+      <h2 class="modal-title">Become a Brand Ambassador</h2>
+      <p class="modal-sub">Love Lunara's Universe? Represent the brand and earn perks for spreading the word.</p>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px;">
+        Send us a short message with your name, socials, and why you'd be a great fit —
+        we review every application personally.
+      </p>
+      <a class="checkout-btn" style="display:block;text-align:center;text-decoration:none;"
+         href="mailto:lunarasuniverse@gmail.com?subject=Brand%20Ambassador%20Application">
+        Apply via Email →
+      </a>
+    </div>
+  </div>
+
+  <!-- IMAGE ZOOM LIGHTBOX -->
+  <div id="zoom-overlay" class="zoom-overlay" onclick="if(event.target===this)closeZoom()">
+    <div class="zoom-box">
+      <img id="zoom-img" src="" alt="">
+      <div id="zoom-hint" class="zoom-hint hidden">swipe →</div>
+      <button class="zoom-close" onclick="closeZoom()">✕</button>
+    </div>
+  </div>
+
+  <script src="collections.js"></script>
+  <script src="script.js"></script>
+  <script src="consent.js" defer></script>
+  <script src="intro.js" defer></script>
+
+</body>
+</html>
