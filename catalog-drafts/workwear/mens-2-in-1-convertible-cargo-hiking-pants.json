@@ -1,0 +1,46 @@
+{
+  "id": "mens-2-in-1-convertible-cargo-hiking-pants",
+  "name": "Men's 2-in-1 Convertible Cargo Hiking Pants",
+  "collection": "LUNARA Workwear",
+  "category": "Men's Workwear",
+  "type": "convertible-pants",
+  "status": "draft-not-live",
+  "priceZAR": 850,
+  "supplier": "Temu",
+  "supplierPriceZAR": 285,
+  "importFeeShownAtCheckoutZAR": 37,
+  "courierAllowanceZAR": 200,
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Black",
+    "Khaki",
+    "Fern Green",
+    "Dark Grey"
+  ],
+  "features": [
+    "2-in-1 convertible design: long pants convert into shorts",
+    "Multiple utility and cargo pockets",
+    "Adjustable belt",
+    "Zip pockets"
+  ],
+  "galleryPlan": [
+    "front",
+    "back",
+    "side",
+    "detail"
+  ],
+  "imageDirectory": "images/workwear/convertible-hiking-pants/",
+  "notes": [
+    "Keep separate from Nova Collection.",
+    "Side-profile colour reference images have been supplied; upload final front, back, side and detail product images before activating the listing.",
+    "Do not route this product through existing print-on-demand fulfillment. Workwear fulfillment needs its own setup."
+  ]
+}
