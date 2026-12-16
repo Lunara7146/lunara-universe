@@ -1,6 +1,6 @@
 {
-  "id": "mens-2-in-1-convertible-cargo-hiking-pants",
-  "name": "Men's 2-in-1 Convertible Cargo Hiking Pants",
+  "id": "mens-2-in-1-convertible-cargo-pants",
+  "name": "Men's 2-in-1 Convertible Cargo Pants",
   "collection": "LUNARA Workwear",
   "category": "Men's Workwear",
   "type": "convertible-pants",
@@ -37,7 +37,7 @@
     "side",
     "detail"
   ],
-  "imageDirectory": "images/workwear/convertible-hiking-pants/",
+  "imageDirectory": "images/workwear/convertible-cargo-pants/",
   "notes": [
     "Keep separate from Nova Collection.",
     "Side-profile colour reference images have been supplied; upload final front, back, side and detail product images before activating the listing.",
