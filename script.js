@@ -1744,6 +1744,7 @@ function safeRun(label, fn) {
 
 async function init() {
   safeRun("theme", initTheme);
+  safeRun("menu collections", renderMenuCollections);
   safeRun("header", initSmartHeader);
   safeRun("tracking", trackPageView);
   try { await detectCountry(); } catch (err) { console.error("Country detect failed:", err); }

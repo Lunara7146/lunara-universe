@@ -34,6 +34,8 @@
 // ============================================================
 const NOVA_COLLECTION = {
 
+  comingSoon: true,   // ← set to false when Nova is back in stock
+
   collectionName: "Nova",
   sectionId: "nova",
 
@@ -1276,14 +1278,17 @@ const FESTIVAL_COLLECTION = {
 //  Comment one out to hide it without deleting it.
 // ============================================================
 // ── COLLECTION SWITCHES: set true to open a collection to customers ──
+// Copy the coming-soon flag onto every Nova product
+NOVA_COLLECTION.products.forEach(p => { p.comingSoon = NOVA_COLLECTION.comingSoon; });
+
 const OPEN_COLLECTIONS = {
   womensFashion: true,
   workwear: false,
 };
 
 const WOMENS_FASHION_COLLECTION = {
-  collectionName: "Women's Fashion",
-  sectionId: "womens-fashion",
+  collectionName: "Fashion",
+  sectionId: "fashion-collection",
   zarPrices: {},
   imageFolders: {
     "lace-lingerie-set": "womens-fashion/lingerie-sets-01",
@@ -1309,7 +1314,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "lace-lingerie-set",
       name: "Lace Lingerie Set",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       colors: ["burgundy", "green", "purple"],
       pricing: { "S": 275, "M": 275, "L": 275, "XL": 275, "2XL": 275, "3XL": 275 },
@@ -1338,7 +1343,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "multi-lingerie-set",
       name: "Multi Lingerie Set",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       colors: ["multi"],
       pricing: { "S": 345, "M": 345, "L": 345, "XL": 345, "2XL": 345, "3XL": 345 },
@@ -1355,7 +1360,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "multi-bra-set",
       name: "Multi Bra Set",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       noColour: true,
       frontFile: "multi-bra.png",
@@ -1374,7 +1379,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "boy-short-six-pack",
       name: "Boy Short Six Pack",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       noColour: true,
       colors: ["default"],
@@ -1392,7 +1397,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "satin-pyjama-set",
       name: "Satin Pyjama Set",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       colors: ["black", "grey", "pink", "red", "white"],
       pricing: { "S": 285, "M": 285, "L": 285, "XL": 285, "2XL": 285, "3XL": 285 },
@@ -1433,7 +1438,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "printed-pyjama-set",
       name: "Printed Pyjama Set",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       colors: ["mint-green"],
       pricing: { "S": 590, "M": 590, "L": 590, "XL": 590, "2XL": 590, "3XL": 590 },
@@ -1450,7 +1455,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "chiffon-waist-cinching-dress",
       name: "Chiffon Waist-Cinching Dress",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       colors: ["blue", "pink"],
       pricing: { "S": 610, "M": 610, "L": 610, "XL": 610, "2XL": 610, "3XL": 610 },
@@ -1473,7 +1478,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "paisley-jumpsuit",
       name: "Paisley Jumpsuit",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       colors: ["blue", "pink"],
       pricing: { "S": 505, "M": 505, "L": 505, "XL": 505, "2XL": 505, "3XL": 505 },
@@ -1496,7 +1501,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "boho-top-01",
       name: "Boho Top 01",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       noColour: true,
       colors: ["default"],
@@ -1514,7 +1519,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "boho-top-02",
       name: "Boho Top 02",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       colors: ["blue", "white"],
       pricing: { "S": 310, "M": 310, "L": 310, "XL": 310, "2XL": 310, "3XL": 310 },
@@ -1537,7 +1542,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "boho-pants",
       name: "Boho Pants",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       noColour: true,
       colors: ["default"],
@@ -1555,7 +1560,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "boho-skirt",
       name: "Boho Skirt",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       noColour: true,
       colors: ["default"],
@@ -1573,7 +1578,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "cinched-wide-leg-shorts",
       name: "Cinched Wide-Leg Shorts",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       noColour: true,
       colors: ["default"],
@@ -1591,7 +1596,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "printed-pleated-wide-leg-pants",
       name: "Printed Pleated Wide-Leg Pants",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       noColour: true,
       colors: ["default"],
@@ -1609,7 +1614,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "printed-straight-leg-pants",
       name: "Printed Straight-Leg Pants",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       noColour: true,
       colors: ["default"],
@@ -1627,7 +1632,7 @@ const WOMENS_FASHION_COLLECTION = {
       id: "dragon-graphic-wide-leg-pants",
       name: "Dragon Graphic Wide-Leg Pants",
       type: "womensfashion",
-      collection: "Women's Fashion",
+      collection: "Fashion",
       homeHidden: true,
       noColour: true,
       colors: ["default"],
