@@ -264,6 +264,9 @@ const IMAGE_FOLDER_MAP = (typeof LUNARA_COLLECTIONS !== "undefined")
 
 function getImagePath(product, color = "black") {
   const folder = IMAGE_FOLDER_MAP[product?.id];
+  if (product?.noColour) {
+    return `images/${folder}/${product.frontFile || "front.png"}`;
+  }
   const type = String(product?.type || "").toLowerCase();
   // Sweatpants are white only
   const safeColor = type === "sweatpants" ? "white" : color;
@@ -328,7 +331,9 @@ const TYPE_SECTION_MAP = {
   "longsleeve": "longsleeve",
   "sweatshirt": "sweatshirts",
   "hoodie":     "hoodies",
-  "sweatpants": "sweatpants"
+  "sweatpants": "sweatpants",
+  "womensfashion": "womens-fashion",
+  "workwear": "workwear-section"
 };
 
 // ── REAL CUSTOMER REVIEWS (only approved reviews from Supabase are shown) ──
@@ -372,7 +377,7 @@ function getProductDescription(product) {
 // Tapping it opens the full product detail modal.
 function buildMiniProductCard(product, index, isFav) {
   const isSweatpants = String(product.type || "").toLowerCase() === "sweatpants";
-  const defaultColor = isSweatpants ? "white" : "black";
+  const defaultColor = isSweatpants ? "white" : ((product.colors && product.colors[0]) || "black");
   const frontSrc = getImagePath(product, defaultColor);
   const ptype = String(product.type || "").toLowerCase();
   const backFirst = (ptype === "hoodie" || ptype === "sweatshirt") && !NO_BACK_IDS.includes(product.id);
@@ -428,6 +433,7 @@ function displayProducts(products) {
 
   let globalIndex = 0;
   sorted.forEach((product) => {
+    if (product.homeHidden) return; // shown from the ☰ menu instead
     const index = storeProducts.indexOf(product); // matches openProductDetail(index)
     const isFav = favorites.includes(product.id);
 
@@ -692,6 +698,7 @@ function toggleFavorite(id, el) {
   }
   saveFavorites();
   renderFavorites();
+  renderMenuCollections();
 }
 
 // ==========================
@@ -730,7 +737,7 @@ window.openProductDetail = function(index) {
 
   const isFav = favorites.includes(product.id);
   const isSweatpants = String(product.type || "").toLowerCase() === "sweatpants";
-  const defaultColor = isSweatpants ? "white" : "black";
+  const defaultColor = isSweatpants ? "white" : ((product.colors && product.colors[0]) || "black");
   const imageSrc = getImagePath(product, defaultColor);
   const defaultSize = product.pricing?.["M"] !== undefined ? "M" : Object.keys(product.pricing || {})[0] || "M";
   const activeDisplayPrice = getCalculatedRegionalPrice(product, defaultSize, defaultColor);
@@ -805,7 +812,9 @@ window.openProductDetail = function(index) {
         : `<input type="hidden" id="color-${index}" value="${finalColors[0] || defaultColor}">`
       }
 
-      <button onclick="addToCart(${index}, event)">Add to Cart →</button>
+      ${product.comingSoon
+        ? `<button type="button" class="notify-btn" onclick="notifyMe('${escapeHtml(product.name)}')">Notify me when it's back</button>`
+        : `<button onclick="addToCart(${index}, event)">Add to Cart →</button>`}
     </div>
 
     <div class="pdp-tabs">
@@ -882,7 +891,14 @@ function buildRecommendations(product, currentIndex) {
 // ==========================
 // 🛒 ADD TO CART
 // ==========================
+window.notifyMe = function (name) {
+  const subject = encodeURIComponent("Notify me: " + name);
+  window.location.href = "mailto:lunarasuniverse@gmail.com?subject=" + subject;
+};
+
 function addToCart(index, event) {
+  const coming = storeProducts[index] && storeProducts[index].comingSoon;
+  if (coming) { alert("This piece is coming soon. Tap \"Notify me\" to be the first to know."); return; }
   const product = storeProducts[index];
   if (!product) return;
 
@@ -2222,6 +2238,31 @@ window.openLookbookViewer = function (type) {
   viewer.classList.add("active");
   document.body.style.overflow = "hidden";
 };
+
+window.openCollectionViewer = function (name) {
+  const viewer = document.getElementById("lookbook-viewer");
+  const grid = document.getElementById("lb-viewer-grid");
+  const title = document.getElementById("lb-viewer-title");
+  if (!viewer || !grid) return;
+  closeMenu();
+  if (title) title.textContent = name;
+  const items = storeProducts.map((p, i) => ({ p, i })).filter(o => o.p.collection === name);
+  grid.innerHTML = items.length
+    ? items.map(o => buildMiniProductCard(o.p, o.i, favorites.includes(o.p.id))).join("")
+    : '<p class="empty-state">Coming soon.</p>';
+  viewer.classList.add("active");
+  document.body.style.overflow = "hidden";
+};
+
+function renderMenuCollections() {
+  const box = document.getElementById("menu-collections");
+  if (!box || typeof LUNARA_COLLECTIONS === "undefined") return;
+  box.innerHTML = LUNARA_COLLECTIONS.map(c =>
+    c.collectionName === "Nova"
+      ? `<button class="menu-filter-btn" onclick="closeMenu();window.scrollTo({top:0,behavior:'smooth'})">Nova</button>`
+      : `<button class="menu-filter-btn" onclick="openCollectionViewer('${c.collectionName.replace(/'/g, "\\'")}')">${c.collectionName}</button>`
+  ).join("");
+}
 
 window.closeLookbookViewer = function () {
   document.getElementById("lookbook-viewer")?.classList.remove("active");
