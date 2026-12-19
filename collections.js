@@ -1283,7 +1283,7 @@ NOVA_COLLECTION.products.forEach(p => { p.comingSoon = NOVA_COLLECTION.comingSoo
 
 const OPEN_COLLECTIONS = {
   womensFashion: true,
-  workwear: false,
+  workwear: true,
 };
 
 const WOMENS_FASHION_COLLECTION = {
@@ -1313,6 +1313,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "lace-lingerie-set",
       name: "Lace Lingerie Set",
+      group: "Lingerie",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1342,6 +1343,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "multi-lingerie-set",
       name: "Multi Lingerie Set",
+      group: "Lingerie",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1359,6 +1361,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "multi-bra-set",
       name: "Multi Bra Set",
+      group: "Lingerie",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1378,6 +1381,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "boy-short-six-pack",
       name: "Boy Short Six Pack",
+      group: "Lingerie",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1396,6 +1400,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "satin-pyjama-set",
       name: "Satin Pyjama Set",
+      group: "Pyjamas",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1437,6 +1442,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "printed-pyjama-set",
       name: "Printed Pyjama Set",
+      group: "Pyjamas",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1454,6 +1460,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "chiffon-waist-cinching-dress",
       name: "Chiffon Waist-Cinching Dress",
+      group: "Dresses & Jumpsuits",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1477,6 +1484,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "paisley-jumpsuit",
       name: "Paisley Jumpsuit",
+      group: "Dresses & Jumpsuits",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1500,6 +1508,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "boho-top-01",
       name: "Boho Top 01",
+      group: "Tops",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1518,6 +1527,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "boho-top-02",
       name: "Boho Top 02",
+      group: "Tops",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1541,6 +1551,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "boho-pants",
       name: "Boho Pants",
+      group: "Pants",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1559,6 +1570,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "boho-skirt",
       name: "Boho Skirt",
+      group: "Skirts",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1577,6 +1589,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "cinched-wide-leg-shorts",
       name: "Cinched Wide-Leg Shorts",
+      group: "Shorts",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1595,6 +1608,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "printed-pleated-wide-leg-pants",
       name: "Printed Pleated Wide-Leg Pants",
+      group: "Pants",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1613,6 +1627,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "printed-straight-leg-pants",
       name: "Printed Straight-Leg Pants",
+      group: "Pants",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1631,6 +1646,7 @@ const WOMENS_FASHION_COLLECTION = {
     {
       id: "dragon-graphic-wide-leg-pants",
       name: "Dragon Graphic Wide-Leg Pants",
+      group: "Pants",
       type: "womensfashion",
       collection: "Fashion",
       homeHidden: true,
@@ -1661,6 +1677,7 @@ const WORKWEAR_COLLECTION = {
     {
       id: "workwear-cargo-pants",
       name: "Workwear Cargo Pants",
+      group: "Workwear",
       type: "workwear",
       collection: "Workwear",
       homeHidden: true,

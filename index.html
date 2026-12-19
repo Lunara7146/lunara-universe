@@ -213,13 +213,6 @@
     <div class="lookbook-dots" id="lookbook-dots"></div>
   </section>
 
-  <!-- CATEGORY VIEWER — opened by tapping a lookbook slide -->
-  <div id="lookbook-viewer" class="lb-viewer" role="dialog" aria-modal="true" aria-label="Browse collection">
-    <div class="lb-viewer-bar">
-      <h3 id="lb-viewer-title">Collection</h3>
-      <button type="button" class="cart-close" onclick="closeLookbookViewer()" aria-label="Close">✕</button>
-    </div>
-    <div class="lb-viewer-grid" id="lb-viewer-grid"></div>
   </div>
   </div>
 
@@ -504,6 +497,14 @@
          style="font-size:12px;color:var(--muted);margin-top:12px;cursor:pointer;">No thanks</p>
     </div>
   </div>
+
+  <!-- CATEGORY VIEWER — opened by tapping a lookbook slide -->
+  <div id="lookbook-viewer" class="lb-viewer" role="dialog" aria-modal="true" aria-label="Browse collection">
+    <div class="lb-viewer-bar">
+      <h3 id="lb-viewer-title">Collection</h3>
+      <button type="button" class="cart-close" onclick="closeLookbookViewer()" aria-label="Close">✕</button>
+    </div>
+    <div class="lb-viewer-grid" id="lb-viewer-grid"></div>
 
   <!-- PRODUCT DETAIL MODAL — opens when a product card is tapped -->
   <div id="product-detail-overlay" class="modal-overlay pdp-overlay" onclick="closeProductDetail(event)">
