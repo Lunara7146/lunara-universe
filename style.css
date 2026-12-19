@@ -1348,3 +1348,10 @@ button.lookbook-slide--img {
   .brand-bg-logo { width: 56px; height: 56px; opacity: 0.5; }
 }
 .brand-center span { text-shadow: 0 0 10px rgba(5,6,17,0.9), 0 0 2px rgba(5,6,17,0.9); }
+
+/* Collection viewer: groups with headings above each row of products */
+#lb-viewer-grid { display: block; padding: 8px 16px 40px; overflow-y: auto; }
+.lb-group { margin: 18px 0 8px; }
+.lb-group-title { font-family: 'Playfair Display', serif; font-size: 22px; margin: 0 0 12px; }
+.lb-group-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+@media (min-width: 640px) { .lb-group-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; } }
