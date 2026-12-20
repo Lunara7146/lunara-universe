@@ -394,10 +394,10 @@ function buildMiniProductCard(product, index, isFav) {
   const activeDisplayPrice = getCalculatedRegionalPrice(product, defaultSize, defaultColor);
   const sum = reviewSummary(product.id);
   const wrapAttrs = canFlip ? ` data-front="${frontSrc}" data-back="${backSrc}" data-showing="front"` : "";
-  const flipBtn = canFlip ? `<button type="button" class="card-flip" onclick="event.stopPropagation();flipCard(this)" aria-label="Show back">⟲</button>` : "";
+  const flipBtn = canFlip ? `<button type="button" class="card-flip" onclick="event.stopPropagation();flipCard(this)" aria-label="Show back">⟲ Flip</button>` : "";
 
   return `
-    <div class="product-card pc-below" data-collection="${String(product.collection || "").replace(/"/g, "")}" onclick="openProductDetail(${index})">
+    <div class="product-card pc-below" data-index="${index}" data-collection="${String(product.collection || "").replace(/"/g, "")}">
       <div class="product-image-wrap${canFlip ? " swipeable" : ""}"${wrapAttrs}>
         <img
           src="${imageSrc}"
@@ -417,7 +417,7 @@ function buildMiniProductCard(product, index, isFav) {
         </div>
         ${product.comingSoon
           ? `<button type="button" class="pc-add notify" onclick="event.stopPropagation();notifyMe('${escapeHtml(product.name)}')">Notify me</button>`
-          : `<button type="button" class="pc-add" onclick="event.stopPropagation();quickAdd(${index}, event)">Add to cart</button>`}
+          : `<button type="button" class="pc-cart" aria-label="Add to cart" title="Add to cart" onclick="event.stopPropagation();quickAdd(${index}, event)">🛒</button>`}
       </div>
     </div>
   `;
@@ -2317,6 +2317,14 @@ window.closeCollectionPage = function () {
 function renderMenuCollections() {
   const box = document.getElementById("menu-collections");
   if (!box || typeof LUNARA_COLLECTIONS === "undefined") return;
+  const strip = document.getElementById("collection-strip");
+  if (strip && typeof LUNARA_COLLECTIONS !== "undefined") {
+    strip.innerHTML = LUNARA_COLLECTIONS.map(c =>
+      c.collectionName === "Nova"
+        ? `<button type="button" class="cs-pill" onclick="closeCollectionPage();window.scrollTo({top:0,behavior:'smooth'})">Nova</button>`
+        : `<button type="button" class="cs-pill" onclick="openCollectionViewer('${c.collectionName.replace(/'/g, "\\'")}')">${c.collectionName}</button>`
+    ).join("");
+  }
   box.innerHTML = LUNARA_COLLECTIONS.map(c =>
     c.collectionName === "Nova"
       ? `<button class="menu-filter-btn" onclick="closeCollectionPage();closeMenu();window.scrollTo({top:0,behavior:'smooth'})">Nova</button>`
@@ -2498,9 +2506,17 @@ document.addEventListener("click", function (e) {
 
 // ── EXTRA STYLES (card layout), added here so only script.js needs uploading ──
 (function addExtraStyles() {
-  const css = "/* ===== PRODUCT CARDS: photo on top, name and price below, Add to cart button ===== */\n.product-card.pc-below { aspect-ratio: auto; display: flex; flex-direction: column; }\n.product-card.pc-below .product-image-wrap { position: relative; inset: auto; aspect-ratio: 1 / 1; }\n.pc-below .product-info-mini { position: static; background: none; padding: 10px 12px 12px; }\n.pc-below .mini-name { color: var(--text); white-space: normal; font-size: 14px; line-height: 1.3; margin-bottom: 4px; }\n.pc-below .mini-meta-row .product-price { color: var(--accent-2); }\n.pc-add { width: 100%; margin-top: 10px; padding: 9px; border-radius: 999px; border: none; cursor: pointer; font-weight: 600; font-size: 13px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }\n.pc-add.notify { background: var(--panel-2); color: var(--text); border: 1px solid var(--accent); }";
+  const css = "/* ===== PRODUCT CARDS: photo on top, name and price below, Add to cart button ===== */\n.product-card.pc-below { aspect-ratio: auto; display: flex; flex-direction: column; }\n.product-card.pc-below .product-image-wrap { position: relative; inset: auto; aspect-ratio: 1 / 1; }\n.pc-below .product-info-mini { position: static; background: none; padding: 10px 12px 12px; }\n.pc-below .mini-name { color: var(--text); white-space: normal; font-size: 14px; line-height: 1.3; margin-bottom: 4px; }\n.pc-below .mini-meta-row .product-price { color: var(--accent-2); }\n.pc-add { width: 100%; margin-top: 10px; padding: 9px; border-radius: 999px; border: none; cursor: pointer; font-weight: 600; font-size: 13px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }\n.pc-add.notify { background: var(--panel-2); color: var(--text); border: 1px solid var(--accent); }\n/* Round cart button on cards */\n.pc-cart { width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; margin: 8px 0 0 auto; display: flex; align-items: center; justify-content: center; font-size: 18px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }\n.pc-below .mini-meta-row { align-items: center; }\n/* Collection row under the shipping strip */\n.collection-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 16px 16px 8px; }\n.cs-pill { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--accent); background: var(--panel-2); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; margin: 0; }\n.cs-pill:hover { background: var(--accent); color: #fff; }\n";
   const tag = document.createElement("style");
   tag.id = "extra-styles";
   tag.textContent = css;
   document.head.appendChild(tag);
 })();
+
+// Tapping a card (but not its buttons) opens the product, including inside collection pages
+document.addEventListener("click", function (e) {
+  const card = e.target.closest(".product-card");
+  if (!card || e.target.closest("button")) return;
+  const idx = Number(card.dataset.index);
+  if (!Number.isNaN(idx)) openProductDetail(idx);
+});

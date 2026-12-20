@@ -94,6 +94,9 @@
     </div>
   </header>
 
+  <!-- COLLECTION PAGE — shown when a collection is picked from the ☰ menu -->
+  <section id="collection-page" class="collection-page" hidden></section>
+
   <!-- SIDE MENU — hamburger: categories, theme toggle, brand ambassador -->
   <div id="menu-overlay" class="cart-overlay" onclick="closeMenu()"></div>
   <div id="menu-panel" class="menu-panel">
@@ -282,6 +285,8 @@
       <span>💫 Premium quality</span>
     </div>
   </section>
+
+  <div id="collection-strip" class="collection-strip"></div>
 
   <section class="featured-banner" id="shop">
     <h2>Nova Collection</h2>
@@ -505,6 +510,7 @@
       <button type="button" class="cart-close" onclick="closeLookbookViewer()" aria-label="Close">✕</button>
     </div>
     <div class="lb-viewer-grid" id="lb-viewer-grid"></div>
+  </div>
 
   <!-- PRODUCT DETAIL MODAL — opens when a product card is tapped -->
   <div id="product-detail-overlay" class="modal-overlay pdp-overlay" onclick="closeProductDetail(event)">
