@@ -375,36 +375,49 @@ function getProductDescription(product) {
 
 // Small square tile used in the main grids, favourites, and "You Might Also Like".
 // Tapping it opens the full product detail modal.
+function getBackPath(product, color) {
+  const folder = IMAGE_FOLDER_MAP[product?.id];
+  if (product?.noColour) return `images/${folder}/${product.backFile || "back.png"}`;
+  return `images/${folder}/back-${color}.png`;
+}
+
 function buildMiniProductCard(product, index, isFav) {
   const isSweatpants = String(product.type || "").toLowerCase() === "sweatpants";
   const defaultColor = isSweatpants ? "white" : ((product.colors && product.colors[0]) || "black");
   const frontSrc = getImagePath(product, defaultColor);
   const ptype = String(product.type || "").toLowerCase();
   const backFirst = (ptype === "hoodie" || ptype === "sweatshirt") && !NO_BACK_IDS.includes(product.id);
-  const backSrc = `images/${IMAGE_FOLDER_MAP[product.id]}/back-${defaultColor}.png`;
+  const canFlip = (ptype === "womensfashion" || ptype === "workwear") && !NO_BACK_IDS.includes(product.id);
+  const backSrc = getBackPath(product, defaultColor);
   const imageSrc = backFirst ? backSrc : frontSrc;
   const defaultSize = product.pricing?.["M"] !== undefined ? "M" : Object.keys(product.pricing || {})[0] || "M";
   const activeDisplayPrice = getCalculatedRegionalPrice(product, defaultSize, defaultColor);
   const sum = reviewSummary(product.id);
+  const wrapAttrs = canFlip ? ` data-front="${frontSrc}" data-back="${backSrc}" data-showing="front"` : "";
+  const flipBtn = canFlip ? `<button type="button" class="card-flip" onclick="event.stopPropagation();flipCard(this)" aria-label="Show back">⟲</button>` : "";
 
   return `
-    <div class="product-card" data-collection="${String(product.collection || "").replace(/"/g, "")}" onclick="openProductDetail(${index})">
-      <div class="product-image-wrap">
+    <div class="product-card pc-below" data-collection="${String(product.collection || "").replace(/"/g, "")}" onclick="openProductDetail(${index})">
+      <div class="product-image-wrap${canFlip ? " swipeable" : ""}"${wrapAttrs}>
         <img
           src="${imageSrc}"
           class="product-image"
           alt="${product.name}"
           loading="lazy"
-          onerror="this.onerror=null;this.src='${frontSrc}';"
+          onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${frontSrc}';}else{this.onerror=null;this.src='images/lunara-website-logo.png';}"
         >
+        ${flipBtn}
         <button class="fav-btn ${isFav ? "active" : ""}" onclick="event.stopPropagation();toggleFavorite('${product.id}', this)">🦋</button>
-        <div class="product-info-mini">
-          <h4 class="mini-name">${product.name}</h4>
-          <div class="mini-meta-row">
-            <span class="product-price">${formatCurrency(activeDisplayPrice)}</span>
-            ${sum ? `<span class="mini-rating">★ ${sum.avg} (${sum.count})</span>` : ""}
-          </div>
+      </div>
+      <div class="product-info-mini">
+        <h4 class="mini-name">${product.name}</h4>
+        <div class="mini-meta-row">
+          <span class="product-price">${formatCurrency(activeDisplayPrice)}</span>
+          ${sum ? `<span class="mini-rating">★ ${sum.avg} (${sum.count})</span>` : ""}
         </div>
+        ${product.comingSoon
+          ? `<button type="button" class="pc-add notify" onclick="event.stopPropagation();notifyMe('${escapeHtml(product.name)}')">Notify me</button>`
+          : `<button type="button" class="pc-add" onclick="event.stopPropagation();quickAdd(${index}, event)">Add to cart</button>`}
       </div>
     </div>
   `;
@@ -894,6 +907,26 @@ function buildRecommendations(product, currentIndex) {
 window.notifyMe = function (name) {
   const subject = encodeURIComponent("Notify me: " + name);
   window.location.href = "mailto:lunarasuniverse@gmail.com?subject=" + subject;
+};
+
+// Add to cart straight from a card: uses the default size (M) and first colour,
+// without opening the product page. Temporary fields are removed afterwards.
+window.quickAdd = function (index, event) {
+  const product = storeProducts[index];
+  if (!product) return;
+  const defaultColor = (product.colors && product.colors[0]) || "black";
+  const defaultSize = product.pricing?.["M"] !== undefined ? "M" : Object.keys(product.pricing || {})[0] || "M";
+  const made = [];
+  const add = (id, value) => {
+    if (document.getElementById(id)) return;
+    const el = document.createElement("input");
+    el.type = "hidden"; el.id = id; el.value = value;
+    document.body.appendChild(el); made.push(el);
+  };
+  add(`size-${index}`, defaultSize);
+  add(`color-${index}`, defaultColor);
+  try { addToCart(index, event); }
+  finally { made.forEach(el => el.remove()); }
 };
 
 function addToCart(index, event) {
@@ -2240,19 +2273,45 @@ window.openLookbookViewer = function (type) {
   document.body.style.overflow = "hidden";
 };
 
+window.flipCard = function (btn) {
+  const wrap = btn.closest(".product-image-wrap");
+  if (wrap) swapImage(wrap);
+};
+
 window.openCollectionViewer = function (name) {
-  const viewer = document.getElementById("lookbook-viewer");
-  const grid = document.getElementById("lb-viewer-grid");
-  const title = document.getElementById("lb-viewer-title");
-  if (!viewer || !grid) return;
   closeMenu();
-  if (title) title.textContent = name;
+  const page = document.getElementById("collection-page");
+  if (!page) return;
   const items = storeProducts.map((p, i) => ({ p, i })).filter(o => o.p.collection === name);
-  grid.innerHTML = items.length
-    ? items.map(o => buildMiniProductCard(o.p, o.i, favorites.includes(o.p.id))).join("")
-    : '<p class="empty-state">Coming soon.</p>';
-  viewer.classList.add("active");
-  document.body.style.overflow = "hidden";
+  let body;
+  if (!items.length) {
+    body = '<p class="empty-state">Coming soon.</p>';
+  } else {
+    const order = [];
+    const byGroup = {};
+    items.forEach(o => {
+      const g = o.p.group || "Other";
+      if (!byGroup[g]) { byGroup[g] = []; order.push(g); }
+      byGroup[g].push(o);
+    });
+    body = order.map(g => `
+      <h3 class="cp-group-title">${g}</h3>
+      <div class="products">${byGroup[g].map(o => buildMiniProductCard(o.p, o.i, favorites.includes(o.p.id))).join("")}</div>`).join("");
+  }
+  page.innerHTML = `
+    <div class="cp-top">
+      <button type="button" class="cp-back" onclick="closeCollectionPage()">← Back</button>
+      <h2 class="cp-title">${name}</h2>
+    </div>${body}`;
+  page.hidden = false;
+  document.body.classList.add("view-collection");
+  window.scrollTo({ top: 0, behavior: "auto" });
+};
+
+window.closeCollectionPage = function () {
+  const page = document.getElementById("collection-page");
+  if (page) { page.hidden = true; page.innerHTML = ""; }
+  document.body.classList.remove("view-collection");
 };
 
 function renderMenuCollections() {
@@ -2260,7 +2319,7 @@ function renderMenuCollections() {
   if (!box || typeof LUNARA_COLLECTIONS === "undefined") return;
   box.innerHTML = LUNARA_COLLECTIONS.map(c =>
     c.collectionName === "Nova"
-      ? `<button class="menu-filter-btn" onclick="closeMenu();window.scrollTo({top:0,behavior:'smooth'})">Nova</button>`
+      ? `<button class="menu-filter-btn" onclick="closeCollectionPage();closeMenu();window.scrollTo({top:0,behavior:'smooth'})">Nova</button>`
       : `<button class="menu-filter-btn" onclick="openCollectionViewer('${c.collectionName.replace(/'/g, "\\'")}')">${c.collectionName}</button>`
   ).join("");
 }
@@ -2436,3 +2495,12 @@ document.addEventListener("click", function (e) {
   if ((content && content.contains(e.target)) || (button && button.contains(e.target))) return;
   openDropdown.classList.remove("active");
 });
+
+// ── EXTRA STYLES (card layout), added here so only script.js needs uploading ──
+(function addExtraStyles() {
+  const css = "/* ===== PRODUCT CARDS: photo on top, name and price below, Add to cart button ===== */\n.product-card.pc-below { aspect-ratio: auto; display: flex; flex-direction: column; }\n.product-card.pc-below .product-image-wrap { position: relative; inset: auto; aspect-ratio: 1 / 1; }\n.pc-below .product-info-mini { position: static; background: none; padding: 10px 12px 12px; }\n.pc-below .mini-name { color: var(--text); white-space: normal; font-size: 14px; line-height: 1.3; margin-bottom: 4px; }\n.pc-below .mini-meta-row .product-price { color: var(--accent-2); }\n.pc-add { width: 100%; margin-top: 10px; padding: 9px; border-radius: 999px; border: none; cursor: pointer; font-weight: 600; font-size: 13px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }\n.pc-add.notify { background: var(--panel-2); color: var(--text); border: 1px solid var(--accent); }";
+  const tag = document.createElement("style");
+  tag.id = "extra-styles";
+  tag.textContent = css;
+  document.head.appendChild(tag);
+})();
