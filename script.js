@@ -358,6 +358,9 @@ function _productReviewCount(id) {
 // Generic, type-based product description built from Lunara's own stated
 // fabric/print info (see the "Why Lunara" section) — not a per-product write-up.
 function getProductDescription(product) {
+  if (product?.collection && product.collection !== "Nova") {
+    return product.description || "Description coming soon.";
+  }
   const type = String(product?.type || "").toLowerCase();
   const partMap = {
     hoodie: "hoodie",
@@ -387,7 +390,7 @@ function buildMiniProductCard(product, index, isFav) {
   const frontSrc = getImagePath(product, defaultColor);
   const ptype = String(product.type || "").toLowerCase();
   const backFirst = (ptype === "hoodie" || ptype === "sweatshirt") && !NO_BACK_IDS.includes(product.id);
-  const canFlip = (ptype === "womensfashion" || ptype === "workwear") && !NO_BACK_IDS.includes(product.id);
+  const canFlip = (ptype === "womensfashion" || ptype === "workwear") && !NO_BACK_IDS.includes(product.id) && !product.noBack;
   const backSrc = getBackPath(product, defaultColor);
   const imageSrc = backFirst ? backSrc : frontSrc;
   const defaultSize = product.pricing?.["M"] !== undefined ? "M" : Object.keys(product.pricing || {})[0] || "M";
@@ -2506,7 +2509,7 @@ document.addEventListener("click", function (e) {
 
 // ── EXTRA STYLES (card layout), added here so only script.js needs uploading ──
 (function addExtraStyles() {
-  const css = "/* ===== PRODUCT CARDS: photo on top, name and price below, Add to cart button ===== */\n.product-card.pc-below { aspect-ratio: auto; display: flex; flex-direction: column; }\n.product-card.pc-below .product-image-wrap { position: relative; inset: auto; aspect-ratio: 1 / 1; }\n.pc-below .product-info-mini { position: static; background: none; padding: 10px 12px 12px; }\n.pc-below .mini-name { color: var(--text); white-space: normal; font-size: 14px; line-height: 1.3; margin-bottom: 4px; }\n.pc-below .mini-meta-row .product-price { color: var(--accent-2); }\n.pc-add { width: 100%; margin-top: 10px; padding: 9px; border-radius: 999px; border: none; cursor: pointer; font-weight: 600; font-size: 13px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }\n.pc-add.notify { background: var(--panel-2); color: var(--text); border: 1px solid var(--accent); }\n/* Round cart button on cards */\n.pc-cart { width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; margin: 8px 0 0 auto; display: flex; align-items: center; justify-content: center; font-size: 18px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }\n.pc-below .mini-meta-row { align-items: center; }\n/* Collection row under the shipping strip */\n.collection-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 16px 16px 8px; }\n.cs-pill { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--accent); background: var(--panel-2); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; margin: 0; }\n.cs-pill:hover { background: var(--accent); color: #fff; }\n\n/* Collection open: hide the Nova/home product sections */\nbody.view-collection .product-section { display: none !important; }\n";
+  const css = "/* ===== PRODUCT CARDS: photo on top, name and price below, Add to cart button ===== */\n.product-card.pc-below { aspect-ratio: auto; display: flex; flex-direction: column; }\n.product-card.pc-below .product-image-wrap { position: relative; inset: auto; aspect-ratio: 1 / 1; }\n.pc-below .product-info-mini { position: static; background: none; padding: 10px 12px 12px; }\n.pc-below .mini-name { color: var(--text); white-space: normal; font-size: 14px; line-height: 1.3; margin-bottom: 4px; }\n.pc-below .mini-meta-row .product-price { color: var(--accent-2); }\n.pc-add { width: 100%; margin-top: 10px; padding: 9px; border-radius: 999px; border: none; cursor: pointer; font-weight: 600; font-size: 13px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }\n.pc-add.notify { background: var(--panel-2); color: var(--text); border: 1px solid var(--accent); }\n/* Round cart button on cards */\n.pc-cart { width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; margin: 8px 0 0 auto; display: flex; align-items: center; justify-content: center; font-size: 18px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }\n.pc-below .mini-meta-row { align-items: center; }\n/* Collection row under the shipping strip */\n.collection-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 16px 16px 8px; }\n.cs-pill { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--accent); background: var(--panel-2); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; margin: 0; }\n.cs-pill:hover { background: var(--accent); color: #fff; }\n\n/* Collection open: hide the Nova/home product sections */\nbody.view-collection .product-section { display: none !important; }\n\n/* Flip button and swipe on card photos */\n.product-card .product-image-wrap.swipeable { touch-action: pan-y; cursor: pointer; }\n.card-flip { position: absolute; top: 8px; left: 8px; z-index: 3; height: 28px; padding: 0 10px; border-radius: 999px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }\n";
   const tag = document.createElement("style");
   tag.id = "extra-styles";
   tag.textContent = css;
@@ -2514,9 +2517,14 @@ document.addEventListener("click", function (e) {
 })();
 
 // Tapping a card (but not its buttons) opens the product, including inside collection pages
+let __lastPointerType = "mouse";
+document.addEventListener("pointerdown", function (e) { __lastPointerType = e.pointerType || "mouse"; }, true);
+
 document.addEventListener("click", function (e) {
   const card = e.target.closest(".product-card");
   if (!card || e.target.closest("button")) return;
+  const wrap = e.target.closest(".product-image-wrap.swipeable");
+  if (wrap && __lastPointerType === "mouse") { swapImage(wrap); return; } // laptop: click the photo to flip
   const idx = Number(card.dataset.index);
   if (!Number.isNaN(idx)) openProductDetail(idx);
 });
